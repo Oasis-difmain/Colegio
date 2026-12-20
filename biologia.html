@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Biología</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .progreso {
+            text-align: center;
+            color: #555;
+        }
+
+        .question {
+            font-size: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option {
+            margin: 8px 0;
+            padding: 12px;
+            background-color: #0073e6;
+            color: #fff;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+        }
+
+        .option:hover {
+            background-color: #0056b3;
+        }
+
+        .option:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 20px;
+            min-height: 24px;
+        }
+
+        .btn-siguiente {
+            display: none;
+            margin: 15px auto 0;
+            padding: 10px 25px;
+            background-color: #333;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <div class="container">
+        <h1>Juego de Biología - Nivel 6to Grado</h1>
+        <div class="progreso" id="progreso"></div>
+        <div class="question" id="pregunta"></div>
+        <div class="options" id="opciones"></div>
+        <div id="message"></div>
+        <button class="btn-siguiente" id="siguiente" onclick="siguientePregunta()">Siguiente</button>
+    </div>
+
+    <script>
+        // Preguntas: texto, opciones y respuesta correcta
+        const preguntas = [
+            { texto: "¿Cuál es la función principal de los pulmones?", opciones: ["Respirar", "Bombear sangre", "Digestión"], correcta: "Respirar" },
+            { texto: "¿Qué órgano bombea la sangre por todo el cuerpo?", opciones: ["El hígado", "El corazón", "El riñón"], correcta: "El corazón" },
+            { texto: "¿Cuál es la unidad básica de todos los seres vivos?", opciones: ["El átomo", "La célula", "El tejido"], correcta: "La célula" },
+            { texto: "¿Qué gas toman las plantas del aire para hacer la fotosíntesis?", opciones: ["Oxígeno", "Dióxido de carbono", "Nitrógeno"], correcta: "Dióxido de carbono" },
+            { texto: "¿Cuántos huesos tiene aproximadamente un adulto?", opciones: ["106", "206", "306"], correcta: "206" },
+            { texto: "¿Qué animales son vertebrados?", opciones: ["Los que tienen columna vertebral", "Los que viven en el agua", "Los que tienen alas"], correcta: "Los que tienen columna vertebral" },
+            { texto: "¿En qué parte de la célula está el material genético (ADN)?", opciones: ["En el núcleo", "En la membrana", "En la pared celular"], correcta: "En el núcleo" },
+            { texto: "¿Qué órgano se encarga de filtrar la sangre y producir la orina?", opciones: ["Los riñones", "El estómago", "Los pulmones"], correcta: "Los riñones" }
+        ];
+
+        let actual = 0;
+        let puntos = 0;
+
+        function mostrarPregunta() {
+            const p = preguntas[actual];
+            document.getElementById("progreso").textContent = `Pregunta ${actual + 1} de ${preguntas.length} · Puntos: ${puntos}`;
+            document.getElementById("pregunta").textContent = p.texto;
+            document.getElementById("message").textContent = "";
+            document.getElementById("siguiente").style.display = "none";
+
+            const opciones = document.getElementById("opciones");
+            opciones.innerHTML = "";
+            p.opciones.forEach(op => {
+                const boton = document.createElement("button");
+                boton.className = "option";
+                boton.textContent = op;
+                boton.onclick = () => revisar(op, boton);
+                opciones.appendChild(boton);
+            });
+        }
+
+        function revisar(seleccion, boton) {
+            const p = preguntas[actual];
+            const message = document.getElementById("message");
+            const botones = document.querySelectorAll(".option");
+
+            botones.forEach(b => {
+                b.disabled = true;
+                if (b.textContent === p.correcta) b.style.backgroundColor = "green";
+            });
+
+            if (seleccion === p.correcta) {
+                puntos++;
+                message.textContent = "¡Respuesta correcta!";
+                message.style.color = "green";
+            } else {
+                boton.style.backgroundColor = "red";
+                message.textContent = `Respuesta incorrecta. La respuesta era ${p.correcta}.`;
+                message.style.color = "red";
+            }
+
+            const siguiente = document.getElementById("siguiente");
+            siguiente.textContent = actual < preguntas.length - 1 ? "Siguiente" : "Ver resultado";
+            siguiente.style.display = "block";
+        }
+
+        function siguientePregunta() {
+            actual++;
+            if (actual < preguntas.length) {
+                mostrarPregunta();
+            } else {
+                document.getElementById("progreso").textContent = "";
+                document.getElementById("pregunta").textContent = `¡Terminaste! Obtuviste ${puntos} de ${preguntas.length} puntos.`;
+                document.getElementById("opciones").innerHTML = "";
+                document.getElementById("message").textContent = "";
+                const siguiente = document.getElementById("siguiente");
+                siguiente.textContent = "Jugar de nuevo";
+                siguiente.onclick = () => location.reload();
+            }
+        }
+
+        mostrarPregunta();
+    </script>
+</body>
+</html>

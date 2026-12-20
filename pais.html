@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información del País</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <div class="container">
+        <div id="contenido"></div>
+        <a class="btn" href="sociales.html">← Volver al mapa</a>
+    </div>
+
+    <script>
+        // Información de los países (la misma lista que usa el mapa de sociales.html)
+        const paises = {
+    "Colombia": {
+        "lat": 4.5709,
+        "lon": -74.2973,
+        "capital": "Bogotá",
+        "info": "Colombia está ubicada en el noroccidente de América del Sur. Es el único país de Sudamérica con costas en el océano Pacífico y en el mar Caribe, y es uno de los países con mayor biodiversidad del mundo."
+    },
+    "Estados Unidos": {
+        "lat": 37.0902,
+        "lon": -95.7129,
+        "capital": "Washington D. C.",
+        "info": "Estados Unidos es un país ubicado en América del Norte, formado por 50 estados. Limita con Canadá al norte y con México al sur."
+    },
+    "Canadá": {
+        "lat": 56.1304,
+        "lon": -106.3468,
+        "capital": "Ottawa",
+        "info": "Canadá es un país de América del Norte y el segundo más grande del mundo por superficie. Sus idiomas oficiales son el inglés y el francés."
+    },
+    "México": {
+        "lat": 23.6345,
+        "lon": -102.5528,
+        "capital": "Ciudad de México",
+        "info": "México está en América del Norte. Fue el centro de grandes culturas como la azteca y la maya, y es el país con más hispanohablantes del mundo."
+    },
+    "Brasil": {
+        "lat": -14.235,
+        "lon": -51.9253,
+        "capital": "Brasilia",
+        "info": "Brasil es el país más grande de América del Sur. Allí se encuentra la mayor parte de la selva amazónica y su idioma oficial es el portugués."
+    },
+    "Argentina": {
+        "lat": -38.4161,
+        "lon": -63.6167,
+        "capital": "Buenos Aires",
+        "info": "Argentina está en el sur de América del Sur. En su territorio se encuentra el Aconcagua, la montaña más alta de América."
+    },
+    "España": {
+        "lat": 40.4637,
+        "lon": -3.7492,
+        "capital": "Madrid",
+        "info": "España está en el suroeste de Europa, en la península ibérica. Es el país donde se originó el idioma español."
+    },
+    "Egipto": {
+        "lat": 26.8206,
+        "lon": 30.8025,
+        "capital": "El Cairo",
+        "info": "Egipto está en el noreste de África. Es famoso por las pirámides de Guiza y por el río Nilo, uno de los más largos del mundo."
+    },
+    "Japón": {
+        "lat": 36.2048,
+        "lon": 138.2529,
+        "capital": "Tokio",
+        "info": "Japón es un país insular de Asia oriental, formado por miles de islas. Es conocido por su tecnología y por el monte Fuji."
+    },
+    "Australia": {
+        "lat": -25.2744,
+        "lon": 133.7751,
+        "capital": "Canberra",
+        "info": "Australia es un país y a la vez un continente, en Oceanía. Allí viven animales únicos como el canguro y el koala."
+    }
+};
+
+        // Leer el país de la dirección: pais.html?nombre=Colombia
+        const nombre = (new URLSearchParams(location.search).get("nombre") || "").trim();
+        const contenido = document.getElementById("contenido");
+
+        function agregar(etiqueta, texto, negrita) {
+            const el = document.createElement(etiqueta);
+            if (negrita) {
+                const b = document.createElement("b");
+                b.textContent = negrita;
+                el.appendChild(b);
+                el.appendChild(document.createTextNode(" " + texto));
+            } else {
+                el.textContent = texto;
+            }
+            contenido.appendChild(el);
+        }
+
+        if (nombre === "") {
+            agregar("h1", "No se proporcionó un nombre de país");
+        } else if (!paises[nombre]) {
+            agregar("h1", "No se encontró información sobre " + nombre);
+        } else {
+            document.title = nombre + " - Información del País";
+            agregar("h1", "Información sobre " + nombre);
+            agregar("p", paises[nombre].capital, "Capital:");
+            agregar("p", paises[nombre].info);
+        }
+    </script>
+</body>
+</html>

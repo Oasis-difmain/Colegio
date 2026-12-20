@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materias del Colegio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Encabezado de color de la sección */
+        header {
+            background-color: #0073e6;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #fff;
+            margin: 10px 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        /* Selector rápido de materia */
+        .selector {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .selector select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #6DCB85;
+            color: #0073e6;
+        }
+
+        /* Cuadrícula de materias: dos por fila, todas del mismo tamaño */
+        .materias {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .materia {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .materia:hover {
+            transform: translateY(-4px);
+        }
+
+        .materia img {
+            width: 140px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .materia .icono {
+            font-size: 80px;
+            height: 120px;
+            line-height: 120px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 600px) {
+            .materias {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <header>
+        <h1>Materias del Colegio</h1>
+    </header>
+
+    <div class="container">
+        <h2>Materias de Educación Básica Secundaria</h2>
+
+        <div class="selector">
+            <select id="dropdown">
+                <option value="">Escoge una materia</option>
+                                    <option value="matematicas.html">Matemáticas</option>
+                                    <option value="biologia.html">Biología</option>
+                                    <option value="castellano.html">Castellano</option>
+                                    <option value="sociales.html">Sociales</option>
+                                    <option value="ingles.html">Inglés</option>
+                                    <option value="artistica.html">Expresión Artística</option>
+                                    <option value="test-vocacional.html">Test Vocacional</option>
+                            </select>
+            <button class="btn" type="button" onclick="irAMateria()">Ir</button>
+        </div>
+
+        <div class="materias">
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="https://img.freepik.com/vector-premium/ilustracion-doodle-matematicas-estilo-dibujado-mano-color_288411-1179.jpg" alt="Matemáticas"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Matemáticas</h3>
+                    <a class="btn" href="matematicas.html">Ir a Matemáticas</a>
+                </div>
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg3tMmVC5-_gCuTuvPUAIGsGFnTbcBhbLoHw&amp;usqp=CAU" alt="Biología"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Biología</h3>
+                    <a class="btn" href="biologia.html">Ir a Biología</a>
+                </div>
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="https://img.freepik.com/vector-gratis/estudiantes-personajes-aprendiendo-espanol-curso-lengua-extranjera_87771-10536.jpg?w=2000" alt="Castellano"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Castellano</h3>
+                    <a class="btn" href="castellano.html">Ir a Castellano</a>
+                </div>
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPQu42c36l6aBs7zVxy_mrfTiINz5Nk81spQ&amp;usqp=CAU" alt="Sociales"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Sociales</h3>
+                    <a class="btn" href="sociales.html">Ir a Sociales</a>
+                </div>
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="img/ingles.png" alt="Inglés"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Inglés</h3>
+                    <a class="btn" href="ingles.html">Ir a Inglés</a>
+                </div>
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="img/artistica.jpg" alt="Expresión Artística"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Expresión Artística</h3>
+                    <a class="btn" href="artistica.html">Ir a Expresión Artística</a>
+                </div>
+                            <div class="materia">
+                    <!-- Si la imagen de internet no carga, se muestra un ícono -->
+                    <img src="img/vocacional.jpg" alt="Test Vocacional"
+                         onerror="this.outerHTML='<span class=&quot;icono&quot;>📘</span>'">
+                    <h3>Test Vocacional</h3>
+                    <a class="btn" href="test-vocacional.html">Ir a Test Vocacional</a>
+                </div>
+                    </div>
+    </div>
+
+    <script>
+        function irAMateria() {
+            const destino = document.getElementById("dropdown").value;
+            if (destino !== "") {
+                window.location.href = destino;
+            }
+        }
+    </script>
+</body>
+</html>

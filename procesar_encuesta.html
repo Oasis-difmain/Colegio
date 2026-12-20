@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado de la Encuesta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .result {
+            font-weight: bold;
+            font-size: 26px;
+            color: #0073e6;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 6px 15px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <div class="container">
+        <h1>Resultado de la Encuesta</h1>
+        <div id="contenido"></div>
+        <a class="btn" href="artistica.html">Volver a la encuesta</a>
+    </div>
+
+    <script>
+        // Nombres de las áreas (valor del formulario => nombre)
+        const areas = {
+            danza: "Danza",
+            musica: "Música",
+            coro: "Coro",
+            teatro: "Teatro",
+            artes_plasticas: "Artes Plásticas"
+        };
+
+        const respuestas = new URLSearchParams(location.search);
+        const conteo = {};
+        for (const clave in areas) conteo[clave] = 0;
+
+        for (let i = 1; i <= 20; i++) {
+            const r = respuestas.get("pregunta" + i);
+            if (r in conteo) conteo[r]++;
+        }
+
+        const maximo = Math.max(...Object.values(conteo));
+        const contenido = document.getElementById("contenido");
+
+        if (maximo === 0) {
+            contenido.innerHTML = "<p>No se recibieron respuestas. Primero responde la encuesta.</p>";
+        } else {
+            const ganadoras = Object.keys(conteo).filter(c => conteo[c] === maximo).map(c => areas[c]);
+            let html = "<p>Según tus respuestas, la mejor área artística para ti es:</p>" +
+                       '<p class="result">' + ganadoras.join(" y ") + "</p><table>";
+            for (const clave in areas) {
+                html += `<tr><td>${areas[clave]}</td><td>${conteo[clave]} de 20</td></tr>`;
+            }
+            contenido.innerHTML = html + "</table>";
+        }
+    </script>
+</body>
+</html>

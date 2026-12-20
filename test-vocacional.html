@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocacional</title>
+    <style>
+        /* Encabezado de color de la sección */
+        header {
+            background-color: #0073e6;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #fff;
+            margin: 10px 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        .question p {
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .options label {
+            margin-right: 25px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto 0;
+            background-color: #0073e6;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005bbf;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <header>
+        <h1>Test Vocacional</h1>
+    </header>
+
+    <div class="container">
+        <p>Responde las 20 preguntas y descubre qué especialidad va mejor contigo.</p>
+
+        <form method="get" action="resultado.html">
+                            <div class="question">
+                    <p>1. ¿Tienes habilidades para la resolución de problemas técnicos?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q1" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>2. ¿Te atrae la idea de diseñar productos y sistemas?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q2" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>3. ¿Tienes interés en la creación de software y aplicaciones?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q3" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>4. ¿Te gusta trabajar con circuitos eléctricos y electrónicos?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q4" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>5. ¿Tienes habilidades para la programación y el desarrollo de software?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q5" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>6. ¿Te sientes cómodo resolviendo problemas matemáticos?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q6" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>7. ¿Eres curioso acerca de cómo funcionan las máquinas y los procesos industriales?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q7" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>8. ¿Te gustaría trabajar en proyectos de diseño y creatividad?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q8" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>9. ¿Te interesa la automatización de procesos y sistemas?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q9" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>10. ¿Tienes habilidades para la comunicación y el trabajo en equipo?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q10" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>11. ¿Te atrae la idea de diseñar interfaces de usuario?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q11" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>12. ¿Tienes habilidades para el análisis de datos y sistemas?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q12" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>13. ¿Te gustaría trabajar en el desarrollo de aplicaciones móviles?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q13" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>14. ¿Tienes interés en la robótica y la automatización?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q14" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>15. ¿Te atraen los conceptos de diseño gráfico y multimedia?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q15" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>16. ¿Tienes habilidades para la resolución de problemas lógicos?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q16" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q16" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>17. ¿Te interesa la programación de sistemas embebidos?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q17" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q17" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>18. ¿Te gustaría trabajar en el diseño de experiencias de usuario (UX)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q18" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q18" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>19. ¿Tienes habilidades para el diseño y modelado 3D?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q19" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q19" value="No"> No</label>
+                    </div>
+                </div>
+                            <div class="question">
+                    <p>20. ¿Te atrae la idea de trabajar en proyectos de control automático?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q20" value="Sí" required> Sí</label>
+                        <label><input type="radio" name="q20" value="No"> No</label>
+                    </div>
+                </div>
+            
+            <button type="submit">Obtener Resultado</button>
+        </form>
+    </div>
+</body>
+</html>

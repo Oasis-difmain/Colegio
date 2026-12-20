@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Mapa del Mundo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        #map {
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+        }
+
+        .popup-link {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 5px 10px;
+            background-color: #0073e6;
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <div class="container">
+        <h1>Selecciona un País en el Mapa</h1>
+        <p style="text-align:center;">Haz clic en un marcador y luego en "Ver información".</p>
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([15, -40], 2);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        // Lista de países generada desde PHP
+        const paises = [{"nombre":"Colombia","lat":4.5709,"lon":-74.2973},{"nombre":"Estados Unidos","lat":37.0902,"lon":-95.7129},{"nombre":"Canadá","lat":56.1304,"lon":-106.3468},{"nombre":"México","lat":23.6345,"lon":-102.5528},{"nombre":"Brasil","lat":-14.235,"lon":-51.9253},{"nombre":"Argentina","lat":-38.4161,"lon":-63.6167},{"nombre":"España","lat":40.4637,"lon":-3.7492},{"nombre":"Egipto","lat":26.8206,"lon":30.8025},{"nombre":"Japón","lat":36.2048,"lon":138.2529},{"nombre":"Australia","lat":-25.2744,"lon":133.7751}];
+
+        paises.forEach(pais => {
+            const enlace = `pais.html?nombre=${encodeURIComponent(pais.nombre)}`;
+            L.marker([pais.lat, pais.lon])
+                .addTo(map)
+                .bindPopup(`<b>${pais.nombre}</b><br><a class="popup-link" href="${enlace}">Ver información</a>`);
+        });
+    </script>
+</body>
+</html>

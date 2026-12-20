@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Gustos Artísticos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0073e6;
+            margin-top: 0;
+        }
+
+        form {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            display: block;
+            margin: 10px auto 0;
+            background-color: #0073e6;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 17px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0059b3;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <form action="procesar_encuesta.html" method="get">
+        <h1>Encuesta de Gustos Artísticos</h1>
+
+                    <label for="pregunta1">1. ¿Qué te gusta más?</label>
+            <select name="pregunta1" id="pregunta1" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta2">2. ¿Qué actividad artística disfrutas más?</label>
+            <select name="pregunta2" id="pregunta2" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta3">3. Si pudieras elegir, ¿en qué área artística te destacarías?</label>
+            <select name="pregunta3" id="pregunta3" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta4">4. ¿Cuál es tu pasatiempo artístico favorito?</label>
+            <select name="pregunta4" id="pregunta4" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta5">5. ¿Qué actividad te inspira más?</label>
+            <select name="pregunta5" id="pregunta5" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta6">6. ¿Qué actividad artística te relaja más?</label>
+            <select name="pregunta6" id="pregunta6" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta7">7. ¿Qué tipo de arte te gustaría aprender más?</label>
+            <select name="pregunta7" id="pregunta7" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta8">8. ¿Cuál es tu expresión artística favorita?</label>
+            <select name="pregunta8" id="pregunta8" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta9">9. ¿Qué actividad te gustaría explorar más?</label>
+            <select name="pregunta9" id="pregunta9" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta10">10. ¿Qué habilidad artística te gustaría mejorar?</label>
+            <select name="pregunta10" id="pregunta10" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta11">11. ¿Qué te inspira a ser creativo?</label>
+            <select name="pregunta11" id="pregunta11" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta12">12. ¿Cuál de las siguientes actividades prefieres?</label>
+            <select name="pregunta12" id="pregunta12" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta13">13. ¿Qué arte te hace sentir más emocionado?</label>
+            <select name="pregunta13" id="pregunta13" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta14">14. ¿Cuál de estas actividades artísticas disfrutas más?</label>
+            <select name="pregunta14" id="pregunta14" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta15">15. ¿En qué actividad artística te sientes más creativo?</label>
+            <select name="pregunta15" id="pregunta15" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta16">16. ¿Qué te motiva a expresarte artísticamente?</label>
+            <select name="pregunta16" id="pregunta16" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta17">17. ¿Cuál de las siguientes áreas artísticas te atrae más?</label>
+            <select name="pregunta17" id="pregunta17" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta18">18. ¿En qué arte te gustaría profundizar más?</label>
+            <select name="pregunta18" id="pregunta18" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta19">19. ¿Qué disciplina artística te inspira más?</label>
+            <select name="pregunta19" id="pregunta19" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+                    <label for="pregunta20">20. ¿Qué actividad artística te llena de alegría?</label>
+            <select name="pregunta20" id="pregunta20" required>
+                <option value="">-- Escoge una opción --</option>
+                                    <option value="danza">Danza</option>
+                                    <option value="musica">Música</option>
+                                    <option value="coro">Coro</option>
+                                    <option value="teatro">Teatro</option>
+                                    <option value="artes_plasticas">Artes Plásticas</option>
+                            </select>
+        
+        <input type="submit" value="Enviar">
+    </form>
+</body>
+</html>

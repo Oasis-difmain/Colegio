@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Aprender Inglés</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .columna-titulo {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .word-card {
+            display: inline-block;
+            min-width: 100px;
+            margin: 8px;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+
+        .word-card.seleccionada {
+            background-color: #0073e6;
+            color: #fff;
+        }
+
+        .word-card.correcta {
+            background-color: green;
+            color: #fff;
+            cursor: default;
+        }
+
+        .word-card.incorrecta {
+            background-color: red;
+            color: #fff;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 20px;
+            min-height: 24px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <div class="container">
+        <h1>Juego de Aprender Inglés</h1>
+        <p>Haz clic en una palabra en inglés y luego en su traducción en español.</p>
+
+        <div class="columna-titulo">Inglés</div>
+        <div id="ingles"></div>
+
+        <div class="columna-titulo">Español</div>
+        <div id="espanol"></div>
+
+        <div id="message"></div>
+        <button class="btn" onclick="iniciarJuego()">Jugar de nuevo</button>
+    </div>
+
+    <script>
+        // Pares de palabras: inglés => español
+        const pares = [
+            ["Apple", "Manzana"],
+            ["Banana", "Plátano"],
+            ["Carrot", "Zanahoria"],
+            ["Dog", "Perro"],
+            ["Cat", "Gato"],
+            ["Flower", "Flor"]
+        ];
+
+        const message = document.getElementById("message");
+        let seleccionada = null;   // Tarjeta en inglés seleccionada
+        let aciertos = 0;
+        let bloqueado = false;     // Evita clics mientras se muestra un error
+
+        function barajar(lista) {
+            return lista.slice().sort(() => Math.random() - 0.5);
+        }
+
+        function crearTarjeta(texto, id, idioma) {
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "word-card";
+            tarjeta.textContent = texto;
+            tarjeta.dataset.par = id;      // Las dos tarjetas de un par tienen el mismo número
+            tarjeta.dataset.idioma = idioma;
+            tarjeta.addEventListener("click", () => clicTarjeta(tarjeta));
+            return tarjeta;
+        }
+
+        function iniciarJuego() {
+            const ingles = document.getElementById("ingles");
+            const espanol = document.getElementById("espanol");
+            ingles.innerHTML = "";
+            espanol.innerHTML = "";
+            seleccionada = null;
+            aciertos = 0;
+            bloqueado = false;
+            message.textContent = "";
+
+            barajar(pares.map((p, i) => [p[0], i])).forEach(([texto, i]) => ingles.appendChild(crearTarjeta(texto, i, "en")));
+            barajar(pares.map((p, i) => [p[1], i])).forEach(([texto, i]) => espanol.appendChild(crearTarjeta(texto, i, "es")));
+        }
+
+        function clicTarjeta(tarjeta) {
+            if (bloqueado || tarjeta.classList.contains("correcta")) return;
+
+            // Primer clic: debe ser una palabra en inglés
+            if (tarjeta.dataset.idioma === "en") {
+                if (seleccionada) seleccionada.classList.remove("seleccionada");
+                seleccionada = tarjeta;
+                tarjeta.classList.add("seleccionada");
+                message.textContent = "";
+                return;
+            }
+
+            // Clic en español sin haber escogido una palabra en inglés
+            if (!seleccionada) {
+                message.textContent = "Primero escoge una palabra en inglés.";
+                message.style.color = "#333";
+                return;
+            }
+
+            // Comprobar si las dos tarjetas son del mismo par
+            if (seleccionada.dataset.par === tarjeta.dataset.par) {
+                seleccionada.classList.remove("seleccionada");
+                seleccionada.classList.add("correcta");
+                tarjeta.classList.add("correcta");
+                seleccionada = null;
+                aciertos++;
+
+                if (aciertos === pares.length) {
+                    message.textContent = "¡Excelente! Encontraste todas las parejas.";
+                } else {
+                    message.textContent = "¡Correcto!";
+                }
+                message.style.color = "green";
+            } else {
+                const anterior = seleccionada;
+                anterior.classList.add("incorrecta");
+                tarjeta.classList.add("incorrecta");
+                message.textContent = "¡Inténtalo de nuevo!";
+                message.style.color = "red";
+                bloqueado = true;
+
+                setTimeout(() => {
+                    anterior.classList.remove("incorrecta", "seleccionada");
+                    tarjeta.classList.remove("incorrecta");
+                    seleccionada = null;
+                    bloqueado = false;
+                }, 1000);
+            }
+        }
+
+        iniciarJuego();
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado del Test Vocacional</title>
+    <style>
+        /* Encabezado de color de la sección */
+        header {
+            background-color: #0073e6;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #fff;
+            margin: 10px 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .result {
+            font-weight: bold;
+            font-size: 26px;
+            color: #0073e6;
+        }
+
+        .barra {
+            margin: 10px 0;
+        }
+
+        .barra-fondo {
+            background-color: #ddd;
+            border-radius: 5px;
+            height: 22px;
+            overflow: hidden;
+        }
+
+        .barra-relleno {
+            background-color: #333;
+            height: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <style>
+    .menu-sitio {
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .menu-sitio .logo {
+        margin-right: auto;
+    }
+
+    .menu-sitio .logo img {
+        width: 55px;
+        height: 52px;
+        vertical-align: middle;
+    }
+
+    .menu-sitio .btn-menu {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #fff;
+        color: #000;
+        text-decoration: none;
+        border-radius: 5px;
+        border: 1px solid #6DCB85;
+        font-size: 15px;
+    }
+
+    .menu-sitio .btn-menu:hover {
+        background-color: #B3EDBA;
+    }
+</style>
+<div class="menu-sitio">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Inicio"></a>
+    <a class="btn-menu" href="index.html">Inicio</a>
+    <a class="btn-menu" href="sobre.html">Sobre el Colegio</a>
+    <a class="btn-menu" href="inscripcion.html">Inscripciones</a>
+    <a class="btn-menu" href="materias.html">Materias</a>
+</div>
+
+    <header>
+        <h1>Resultado del Test Vocacional</h1>
+    </header>
+
+    <div class="container">
+        <div id="contenido"></div>
+        <a class="btn" href="test-vocacional.html">Volver a hacer el test</a>
+    </div>
+
+    <script>
+        // Preguntas del test: número => [pregunta, especialidad que suma]
+        const preguntas = {
+    "1": [
+        "¿Tienes habilidades para la resolución de problemas técnicos?",
+        "Mecatrónica"
+    ],
+    "2": [
+        "¿Te atrae la idea de diseñar productos y sistemas?",
+        "Diseño"
+    ],
+    "3": [
+        "¿Tienes interés en la creación de software y aplicaciones?",
+        "Sistemas"
+    ],
+    "4": [
+        "¿Te gusta trabajar con circuitos eléctricos y electrónicos?",
+        "Mecatrónica"
+    ],
+    "5": [
+        "¿Tienes habilidades para la programación y el desarrollo de software?",
+        "Sistemas"
+    ],
+    "6": [
+        "¿Te sientes cómodo resolviendo problemas matemáticos?",
+        "Procesos Industriales"
+    ],
+    "7": [
+        "¿Eres curioso acerca de cómo funcionan las máquinas y los procesos industriales?",
+        "Procesos Industriales"
+    ],
+    "8": [
+        "¿Te gustaría trabajar en proyectos de diseño y creatividad?",
+        "Diseño"
+    ],
+    "9": [
+        "¿Te interesa la automatización de procesos y sistemas?",
+        "Procesos Industriales"
+    ],
+    "10": [
+        "¿Tienes habilidades para la comunicación y el trabajo en equipo?",
+        "Procesos Industriales"
+    ],
+    "11": [
+        "¿Te atrae la idea de diseñar interfaces de usuario?",
+        "Diseño"
+    ],
+    "12": [
+        "¿Tienes habilidades para el análisis de datos y sistemas?",
+        "Sistemas"
+    ],
+    "13": [
+        "¿Te gustaría trabajar en el desarrollo de aplicaciones móviles?",
+        "Sistemas"
+    ],
+    "14": [
+        "¿Tienes interés en la robótica y la automatización?",
+        "Mecatrónica"
+    ],
+    "15": [
+        "¿Te atraen los conceptos de diseño gráfico y multimedia?",
+        "Diseño"
+    ],
+    "16": [
+        "¿Tienes habilidades para la resolución de problemas lógicos?",
+        "Procesos Industriales"
+    ],
+    "17": [
+        "¿Te interesa la programación de sistemas embebidos?",
+        "Mecatrónica"
+    ],
+    "18": [
+        "¿Te gustaría trabajar en el diseño de experiencias de usuario (UX)?",
+        "Sistemas"
+    ],
+    "19": [
+        "¿Tienes habilidades para el diseño y modelado 3D?",
+        "Diseño"
+    ],
+    "20": [
+        "¿Te atrae la idea de trabajar en proyectos de control automático?",
+        "Mecatrónica"
+    ]
+};
+
+        const respuestas = new URLSearchParams(location.search);
+        const conteo = { "Diseño": 0, "Mecatrónica": 0, "Sistemas": 0, "Procesos Industriales": 0 };
+
+        for (const num in preguntas) {
+            if (respuestas.get("q" + num) === "Sí") {
+                conteo[preguntas[num][1]]++;
+            }
+        }
+
+        const maximo = Math.max(...Object.values(conteo));
+        const recomendadas = Object.keys(conteo).filter(e => conteo[e] === maximo);
+        const contenido = document.getElementById("contenido");
+
+        if (respuestas.toString() === "") {
+            contenido.innerHTML = "<p>No se recibieron respuestas. Primero responde el test.</p>";
+        } else if (maximo === 0) {
+            contenido.innerHTML = '<p>Respondiste "No" a todas las preguntas, así que no podemos recomendarte una especialidad. ¡Intenta de nuevo pensando en lo que más te gusta!</p>';
+        } else {
+            let html = "<p>" + (recomendadas.length > 1 ? "Tus especialidades recomendadas son:" : "Tu especialidad recomendada es:") +
+                       ' <span class="result">' + recomendadas.join(" y ") + "</span></p>";
+            html += "<h3>Tus puntajes</h3>";
+            for (const especialidad in conteo) {
+                html += `<div class="barra">${especialidad}: ${conteo[especialidad]} de 5
+                            <div class="barra-fondo"><div class="barra-relleno" style="width: ${conteo[especialidad] * 20}%;"></div></div>
+                         </div>`;
+            }
+            contenido.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
